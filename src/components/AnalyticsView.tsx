@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import { Icon } from './Icons'
+import { AnimatedNumber, NumberCurrency, NumIndex } from './NumberUI'
 import {
-  formatINRCompact,
   PROJECT_WORKFLOW_STAGES,
   SERVICE_INDICATORS,
   STATUS_LABELS,
@@ -70,10 +70,10 @@ export function AnalyticsView({ projects, vsipParams }: AnalyticsViewProps) {
               strokeDasharray={`${Math.min(100, participationPct) * 3.015} 302`}
               transform="rotate(-90 60 60)"
             />
-            <text x="60" y="58" textAnchor="middle" fill="var(--ink)" fontSize="22" fontWeight="700" className="mono">
+            <text x="60" y="58" textAnchor="middle" fill="var(--ink)" fontSize="22" fontWeight="700" className="num-tabular">
               {Math.min(100, participationPct)}%
             </text>
-            <text x="60" y="76" textAnchor="middle" fill="var(--ink-muted)" fontSize="10">
+            <text x="60" y="76" textAnchor="middle" fill="var(--ink-muted)" fontSize="10" className="num-tabular">
               {vsipParams.households} / 120 HH
             </text>
           </svg>
@@ -84,11 +84,14 @@ export function AnalyticsView({ projects, vsipParams }: AnalyticsViewProps) {
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <strong style={{ fontSize: '0.94rem' }}>Estimated Budget by Sector</strong>
           <div style={{ display: 'grid', gap: 9 }}>
-            {sectorBudgets.map(([sector, val]) => (
+            {sectorBudgets.map(([sector, val], idx) => (
               <div key={sector} style={{ display: 'grid', gap: 4 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
-                  <span>{sector}</span>
-                  <span className="mono">{formatINRCompact(val)}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <NumIndex index={idx + 1} />
+                    <span>{sector}</span>
+                  </span>
+                  <NumberCurrency amount={val} compact size="sm" />
                 </div>
                 <div className="progress-track">
                   <div className="progress-fill blue" style={{ width: `${(val / maxSector) * 100}%` }} />
@@ -108,7 +111,9 @@ export function AnalyticsView({ projects, vsipParams }: AnalyticsViewProps) {
                   <span style={{ width: 10, height: 10, borderRadius: '50%', background: b.color }} />
                   <span>{b.label}</span>
                 </div>
-                <strong className="mono">{b.count}</strong>
+                <strong className="num-tabular" style={{ fontSize: '1.05rem' }}>
+                  <AnimatedNumber value={b.count} format={(n) => String(Math.round(n)).padStart(2, '0')} />
+                </strong>
               </div>
             ))}
           </div>
@@ -118,11 +123,23 @@ export function AnalyticsView({ projects, vsipParams }: AnalyticsViewProps) {
 
       {/* KPI Governance Table */}
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div className="mac-chrome-bar is-inset" aria-hidden="true">
+          <span className="mac-chrome-left">
+            <span className="mac-dots">
+              <span className="mac-dot mac-dot-close" />
+              <span className="mac-dot mac-dot-min" />
+              <span className="mac-dot mac-dot-max" />
+            </span>
+            <span className="mac-title">analytics.kpi.registry</span>
+          </span>
+          <span className="mac-status">{SERVICE_INDICATORS.length} Indicators</span>
+        </div>
         <h2 style={{ margin: 0, fontSize: '1.15rem' }}>KPI Definitions, Sources &amp; Ownership</h2>
         <div className="table-wrap">
           <table className="data-table">
             <thead>
               <tr>
+                <th>#</th>
                 <th>KPI Indicator</th>
                 <th>Sector</th>
                 <th>Current Value</th>
@@ -133,14 +150,15 @@ export function AnalyticsView({ projects, vsipParams }: AnalyticsViewProps) {
               </tr>
             </thead>
             <tbody>
-              {SERVICE_INDICATORS.map((ind) => (
+              {SERVICE_INDICATORS.map((ind, idx) => (
                 <tr key={ind.id}>
+                  <td><NumIndex index={idx + 1} /></td>
                   <td><strong>{ind.label}</strong></td>
                   <td>{ind.sector}</td>
-                  <td className="mono">{ind.value}</td>
+                  <td className="num-tabular" style={{ fontWeight: 600 }}>{ind.value}</td>
                   <td><span className={`badge badge-${ind.status}`}>{STATUS_LABELS[ind.status]}</span></td>
                   <td className="field-hint">{ind.source}</td>
-                  <td className="mono">{ind.updated}</td>
+                  <td className="num-tabular">{ind.updated}</td>
                   <td>{ind.owner}</td>
                 </tr>
               ))}

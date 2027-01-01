@@ -119,6 +119,17 @@ export function SchemesAndIntelligence() {
       ) : (
         <div className="grid-split">
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="mac-chrome-bar is-inset" aria-hidden="true">
+              <span className="mac-chrome-left">
+                <span className="mac-dots">
+                  <span className="mac-dot mac-dot-close" />
+                  <span className="mac-dot mac-dot-min" />
+                  <span className="mac-dot mac-dot-max" />
+                </span>
+                <span className="mac-title">intelligence.matrix — root-cause</span>
+              </span>
+              <span className="mac-status">Anonymised</span>
+            </div>
             <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Visible Problem vs Root-Cause Matrix</h2>
             <p className="field-hint" style={{ margin: 0 }}>
               Voluntary, anonymised ward-level assessment — never ranks or secretly profiles individual residents.
@@ -170,6 +181,17 @@ export function SchemesAndIntelligence() {
           </div>
 
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="mac-chrome-bar is-inset" aria-hidden="true">
+              <span className="mac-chrome-left">
+                <span className="mac-dots">
+                  <span className="mac-dot mac-dot-close" />
+                  <span className="mac-dot mac-dot-min" />
+                  <span className="mac-dot mac-dot-max" />
+                </span>
+                <span className="mac-title">scorer.priority — fair-band</span>
+              </span>
+              <span className="mac-status">Score {priorityScore}/100</span>
+            </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <h2 style={{ margin: 0, fontSize: '1.1rem' }}>Fair Project Priority Scorer</h2>
               <span className="mono badge badge-verified" style={{ fontSize: '0.85rem', padding: '5px 12px' }}>

@@ -2,6 +2,12 @@ import React, { useMemo, useState } from 'react'
 import { Icon } from './Icons'
 import { ActionButton } from './ActionButton'
 import {
+  AnimatedNumber,
+  NumberCurrency,
+  NumberStepper,
+  NumIndex,
+} from './NumberUI'
+import {
   formatINR,
   formatINRCompact,
   MARKET_INSTRUMENTS,
@@ -169,45 +175,35 @@ export function VsipCalculator({
               </div>
 
               <div className="grid-2">
-                <div className="field">
-                  <label className="field-label" htmlFor="vsip-hh">
-                    <span>Participating Households</span>
-                    <span className="mono">{params.households}</span>
-                  </label>
-                  <input
-                    id="vsip-hh"
-                    type="range"
-                    className="range-input"
-                    min={10}
-                    max={500}
-                    step={5}
-                    value={params.households}
-                    onChange={(e) => onChangeParams({ ...params, households: +e.target.value })}
-                  />
-                  <span className="field-hint">Example baseline: 50 households</span>
-                </div>
+                <NumberStepper
+                  id="vsip-hh"
+                  label="Participating Households"
+                  value={params.households}
+                  min={10}
+                  max={500}
+                  step={5}
+                  unit="HH"
+                  hint="Baseline example: 50 households"
+                  presets={[25, 50, 100, 200]}
+                  onChange={(v) => onChangeParams({ ...params, households: v })}
+                />
 
-                <div className="field">
-                  <label className="field-label" htmlFor="vsip-amt">
-                    <span>Contribution per Household</span>
-                    <span className="mono">{formatINR(params.perHousehold)}</span>
-                  </label>
-                  <input
-                    id="vsip-amt"
-                    type="range"
-                    className="range-input"
-                    min={100}
-                    max={10000}
-                    step={100}
-                    value={params.perHousehold}
-                    onChange={(e) => onChangeParams({ ...params, perHousehold: +e.target.value })}
-                  />
-                  <span className="field-hint">Voluntary amount per period</span>
-                </div>
+                <NumberStepper
+                  id="vsip-amt"
+                  label="Contribution per Household"
+                  value={params.perHousehold}
+                  min={100}
+                  max={10000}
+                  step={100}
+                  prefix="₹"
+                  hint="Voluntary amount per period"
+                  presets={[500, 1000, 2500, 5000]}
+                  onChange={(v) => onChangeParams({ ...params, perHousehold: v })}
+                />
               </div>
 
               <div className="grid-3">
-                <div className="field">
+                <div className="num-control-box">
                   <label className="field-label" htmlFor="vsip-freq">Frequency</label>
                   <select
                     id="vsip-freq"
@@ -221,67 +217,45 @@ export function VsipCalculator({
                     <option value="quarterly">Quarterly (4×/yr)</option>
                     <option value="annual">Annual (1×/yr)</option>
                   </select>
+                  <span className="field-hint">Periods/yr: {periodsPerYear}×</span>
                 </div>
 
-                <div className="field">
-                  <label className="field-label" htmlFor="vsip-yrs">
-                    <span>Duration (Years)</span>
-                    <span className="mono">{params.years} yrs</span>
-                  </label>
-                  <input
-                    id="vsip-yrs"
-                    type="number"
-                    className="input mono"
-                    min={1}
-                    max={40}
-                    value={params.years}
-                    onChange={(e) =>
-                      onChangeParams({ ...params, years: Math.max(1, Math.min(40, +e.target.value || 1)) })
-                    }
-                  />
-                </div>
-
-                <div className="field">
-                  <label className="field-label" htmlFor="vsip-inc">
-                    <span>Optional Annual Increase</span>
-                    <span className="mono">{params.annualIncreasePct}%</span>
-                  </label>
-                  <input
-                    id="vsip-inc"
-                    type="number"
-                    className="input mono"
-                    min={0}
-                    max={15}
-                    step={1}
-                    value={params.annualIncreasePct}
-                    onChange={(e) =>
-                      onChangeParams({
-                        ...params,
-                        annualIncreasePct: Math.max(0, Math.min(15, +e.target.value || 0)),
-                      })
-                    }
-                  />
-                </div>
-              </div>
-
-              <div className="field" style={{ borderTop: '1px solid var(--border)', paddingTop: 14 }}>
-                <label className="field-label" htmlFor="vsip-exempt">
-                  <span>Hardship-Exempt Households (Voluntary Zero-Fee)</span>
-                  <span className="mono">{params.hardshipExemptCount} HH</span>
-                </label>
-                <input
-                  id="vsip-exempt"
-                  type="range"
-                  className="range-input"
-                  min={0}
-                  max={Math.min(50, params.households - 1)}
-                  value={params.hardshipExemptCount}
-                  onChange={(e) => onChangeParams({ ...params, hardshipExemptCount: +e.target.value })}
+                <NumberStepper
+                  id="vsip-yrs"
+                  label="Duration"
+                  value={params.years}
+                  min={1}
+                  max={40}
+                  step={1}
+                  unit="yrs"
+                  presets={[10, 20, 30]}
+                  onChange={(v) => onChangeParams({ ...params, years: v })}
                 />
-                <span className="field-hint">
-                  Active contributing households: <strong>{activeHouseholds}</strong> (low-income families never pressured).
-                </span>
+
+                <NumberStepper
+                  id="vsip-inc"
+                  label="Annual Step-Up"
+                  value={params.annualIncreasePct}
+                  min={0}
+                  max={15}
+                  step={1}
+                  unit="%"
+                  presets={[0, 5, 10]}
+                  onChange={(v) => onChangeParams({ ...params, annualIncreasePct: v })}
+                />
               </div>
+
+              <NumberStepper
+                id="vsip-exempt"
+                label="Hardship-Exempt Households (Zero-Fee)"
+                value={params.hardshipExemptCount}
+                min={0}
+                max={Math.min(50, params.households - 1)}
+                step={1}
+                unit="HH"
+                hint={`Active contributing households: ${activeHouseholds} (low-income families never pressured).`}
+                onChange={(v) => onChangeParams({ ...params, hardshipExemptCount: v })}
+              />
 
               {/* Project Allocation Sliders */}
               <div style={{ borderTop: '1px solid var(--border)', paddingTop: 14 }}>
@@ -292,13 +266,13 @@ export function VsipCalculator({
                   </span>
                 </div>
                 <div style={{ display: 'grid', gap: 10 }}>
-                  {allocations.map((item) => {
+                  {allocations.map((item, idx) => {
                     const rupeeShare = (vsipCalc.flatTotal * item.pct) / 100
                     return (
-                      <div key={item.id} style={{ display: 'grid', gridTemplateColumns: '150px 1fr 110px', gap: 10, alignItems: 'center' }}>
+                      <div key={item.id} style={{ display: 'grid', gridTemplateColumns: '175px 1fr 118px', gap: 10, alignItems: 'center' }}>
                         <span style={{ fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span style={{ width: 9, height: 9, borderRadius: '50%', background: item.color, flexShrink: 0 }} />
-                          {item.label}
+                          <NumIndex index={idx + 1} />
+                          <span>{item.label}</span>
                         </span>
                         <input
                           type="range"
@@ -313,7 +287,7 @@ export function VsipCalculator({
                             )
                           }
                         />
-                        <span className="mono" style={{ fontSize: '0.78rem', textAlign: 'right' }}>
+                        <span className="num-tabular" style={{ fontSize: '0.78rem', textAlign: 'right', fontWeight: 600 }}>
                           {item.pct}% · {formatINRCompact(rupeeShare)}
                         </span>
                       </div>
@@ -325,35 +299,63 @@ export function VsipCalculator({
 
             {/* Live Calculation Output */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <div className="card" style={{ background: 'var(--primary)', color: 'var(--primary-ink)', borderColor: 'transparent' }}>
-                <div className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.82)' }}>
-                  Total Contributions ({params.years} Years · Flat)
+              <div className="card" style={{ background: 'var(--primary)', color: 'var(--primary-ink)', borderColor: 'transparent', overflow: 'hidden' }}>
+                <div className="mac-chrome-bar is-inset on-dark" aria-hidden="true">
+                  <span className="mac-chrome-left">
+                    <span className="mac-dots">
+                      <span className="mac-dot mac-dot-close" />
+                      <span className="mac-dot mac-dot-min" />
+                      <span className="mac-dot mac-dot-max" />
+                    </span>
+                    <span className="mac-title">vsip.engine / principal.calc</span>
+                  </span>
+                  <span className="mac-status">Flat Math · No Return</span>
                 </div>
-                <div className="mono" style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)', fontWeight: 700, letterSpacing: '-0.03em' }}>
-                  {formatINR(vsipCalc.flatTotal)}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <div className="section-eyebrow" style={{ color: 'rgba(255,255,255,0.84)', marginBottom: 0 }}>
+                    Total Contributions ({params.years} Years · Flat)
+                  </div>
+                  <span className="num-pill-badge">
+                    <NumberCurrency amount={vsipCalc.flatTotal} compact size="sm" light />
+                  </span>
                 </div>
-                <div style={{ fontSize: '0.82rem', opacity: 0.88, marginTop: 4 }}>
-                  ({formatINRCompact(vsipCalc.flatTotal)} — pure principal contributions, before returns, costs or inflation)
+                <div style={{ marginTop: 10 }}>
+                  <span className="num-currency num-size-xl num-light">
+                    <span className="num-symbol" aria-hidden="true">₹</span>
+                    <AnimatedNumber value={vsipCalc.flatTotal} className="num-digits" />
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.82rem', opacity: 0.88, marginTop: 6 }}>
+                  Pure principal contributions, before returns, costs, or inflation
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 18, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.22)' }}>
                   <div>
                     <div style={{ fontSize: '0.72rem', opacity: 0.8 }}>Per Period ({params.frequency})</div>
-                    <div className="mono" style={{ fontSize: '1.15rem', fontWeight: 650 }}>
-                      {formatINR(vsipCalc.basePerPeriod)}
+                    <div style={{ marginTop: 2 }}>
+                      <span className="num-currency num-size-sm num-light">
+                        <span className="num-symbol" aria-hidden="true">₹</span>
+                        <AnimatedNumber value={vsipCalc.basePerPeriod} className="num-digits" />
+                      </span>
                     </div>
                   </div>
                   <div>
                     <div style={{ fontSize: '0.72rem', opacity: 0.8 }}>Annual Total (Year 1)</div>
-                    <div className="mono" style={{ fontSize: '1.15rem', fontWeight: 650 }}>
-                      {formatINR(vsipCalc.baseAnnual)}
+                    <div style={{ marginTop: 2 }}>
+                      <span className="num-currency num-size-sm num-light">
+                        <span className="num-symbol" aria-hidden="true">₹</span>
+                        <AnimatedNumber value={vsipCalc.baseAnnual} className="num-digits" />
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {params.annualIncreasePct > 0 && (
-                  <div style={{ marginTop: 12, padding: '8px 12px', borderRadius: 10, background: 'rgba(255,255,255,0.14)', fontSize: '0.8rem' }}>
-                    With +{params.annualIncreasePct}% optional annual increase: <strong className="mono">{formatINR(vsipCalc.steppedTotal)}</strong>
+                  <div style={{ marginTop: 12, padding: '8px 12px', borderRadius: 10, background: 'rgba(255,255,255,0.14)', fontSize: '0.8rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span>With +{params.annualIncreasePct}% annual increase:</span>
+                    <strong className="num-tabular">
+                      ₹<AnimatedNumber value={vsipCalc.steppedTotal} />
+                    </strong>
                   </div>
                 )}
               </div>

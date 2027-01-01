@@ -21,6 +21,11 @@ export interface Translation {
     sectors: string
     governance: string
     analytics: string
+    presentation: string
+    constitution: string
+    blackmatrix: string
+    development: string
+    programs: string
   }
   assistantBtn: string
   heroCta3d: string
@@ -62,6 +67,11 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       sectors: 'Sectors',
       governance: 'Governance',
       analytics: 'Analytics',
+      presentation: 'Theme Board',
+      constitution: 'Village Parliament',
+      blackmatrix: 'Black Matrix',
+      development: 'Dev Plan',
+      programs: 'People & Programs',
     },
     assistantBtn: 'Assistant',
     heroCta3d: 'Open 3D Village Plan',
@@ -102,6 +112,11 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       sectors: 'क्षेत्र',
       governance: 'शासन व संविधान',
       analytics: 'विश्लेषण',
+      presentation: 'थीम बोर्ड',
+      constitution: 'ग्राम संसद',
+      blackmatrix: 'ब्लैक मैट्रिक्स',
+      development: 'विकास योजना',
+      programs: 'जन व कार्यक्रम',
     },
     assistantBtn: 'सहायक',
     heroCta3d: '3D ग्राम नक्शा खोलें',
@@ -142,6 +157,11 @@ export const TRANSLATIONS: Record<Lang, Translation> = {
       sectors: 'କ୍ଷେତ୍ର',
       governance: 'ଶାସନ ଓ ସମ୍ବିଧାନ',
       analytics: 'ବିଶ୍ଳେଷଣ',
+      presentation: 'ଥିମ୍ ବୋର୍ଡ',
+      constitution: 'ଗ୍ରାମ ସଂସଦ',
+      blackmatrix: 'ବ୍ଲାକ୍ ମ୍ୟାଟ୍ରିକ୍ସ',
+      development: 'ବିକାଶ ଯୋଜନା',
+      programs: 'ଲୋକ ଓ କାର୍ଯ୍ୟକ୍ରମ',
     },
     assistantBtn: 'ସହାୟକ',
     heroCta3d: '3D ଗ୍ରାମ ନକ୍ସା ଖୋଲନ୍ତୁ',

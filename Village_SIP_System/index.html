@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#101814"/>
+  <title>Village SIP System — Build the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="overview">
+        <span class="brand-mark">V</span>
+        <span><b>VILLAGE SIP</b><small>SYSTEM / 2027</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="overview"><span>◈</span> Overview</button>
+        <button class="nav-item" data-view="investment"><span>↗</span> Black Matrix</button>
+        <button class="nav-item" data-view="project"><span>⌂</span> Village Project</button>
+        <button class="nav-item" data-view="model"><span>⬡</span> 3D Masterplan</button>
+        <button class="nav-item" data-view="programs"><span>◎</span> People & Programs</button>
+        <button class="nav-item" data-view="committee"><span>▤</span> Committee</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="pulse"></span><div><b>Prototype mode</b><small>No real money or approvals</small></div></div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings & Connections</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="crumb"><span>Workspace</span><i>/</i><b id="pageName">Overview</b></div>
+        <div class="top-actions">
+          <span class="live-dot"></span><span class="top-status">DEMO ENVIRONMENT</span>
+          <button class="avatar" title="Demo user">AK</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> COMMUNITY DEVELOPMENT PLATFORM</div>
+            <h1>Invest in ideas.<br/><em>Build the future.</em></h1>
+            <p>A transparent digital workspace to plan sustainable villages, understand investment, and bring communities into the development process.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-view="model">Explore 3D village <span>↗</span></button>
+              <button class="btn btn-quiet" data-view="project">View development plan</button>
+            </div>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-core"><span>V</span><small>VILLAGE<br/>SIP SYSTEM</small></div>
+            <div class="float-tag tag-top">01 / PLAN</div><div class="float-tag tag-bottom">02 / PARTICIPATE</div>
+          </div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR DEVELOPMENT WORKSPACE</div><h2>Explore the system</h2></div><span class="muted">Select a module to continue</span></div>
+        <div class="module-grid">
+          <article class="module-card" data-view="investment"><div class="module-icon green">↗</div><span class="card-index">01</span><h3>Black Matrix</h3><p>Learn about markets, compare risks and model recurring investments.</p><b>Open investment lab <span>→</span></b></article>
+          <article class="module-card" data-view="project"><div class="module-icon sand">⌂</div><span class="card-index">02</span><h3>Village project</h3><p>Explore the development pillars, roadmap, budgets and impact.</p><b>Explore project <span>→</span></b></article>
+          <article class="module-card" data-view="model"><div class="module-icon blue">⬡</div><span class="card-index">03</span><h3>3D masterplan</h3><p>Rotate a conceptual village and select buildings for details.</p><b>Enter 3D model <span>→</span></b></article>
+          <article class="module-card" data-view="programs"><div class="module-icon violet">◎</div><span class="card-index">04</span><h3>People & programs</h3><p>Understand community roles, public participation and delivery.</p><b>View responsibilities <span>→</span></b></article>
+        </div>
+        <div class="bottom-grid">
+          <div class="panel roadmap-panel"><div class="panel-head"><div><div class="eyebrow">IMPLEMENTATION PATH</div><h3>From concept to community</h3></div><span class="pill">8 stages</span></div><div class="roadmap"><div class="road-step done"><i>✓</i><b>Plan</b><small>Concept & needs</small></div><div class="road-step current"><i>02</i><b>Design</b><small>Masterplan</small></div><div class="road-step"><i>03</i><b>Validate</b><small>Survey & approvals</small></div><div class="road-step"><i>04</i><b>Deliver</b><small>Phased build</small></div></div></div>
+          <div class="panel note-panel"><div class="eyebrow">PROJECT PRINCIPLE</div><h3>Transparency before scale.</h3><p>Every estimate should show its assumptions. Every project should have a responsible owner, approval pathway and public progress record.</p><span class="note-line">DESIGN · VERIFY · PARTICIPATE</span></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-investment">
+        <div class="page-intro"><div class="eyebrow">MODULE 01 / FINANCIAL LEARNING</div><h1>Black Matrix <em>Investment Lab</em></h1><p>Explore investment concepts and calculate hypothetical SIP outcomes. This prototype does not execute trades or collect money.</p></div>
+        <div class="market-switch"><button class="market-tab selected" data-market="india">India market</button><button class="market-tab" data-market="global">Global market</button></div>
+        <div class="investment-layout">
+          <div class="panel calculator"><div class="panel-head"><div><div class="eyebrow">COMPOUNDING SIMULATOR</div><h2>Plan a monthly SIP</h2></div><span class="pill green-pill">Illustration only</span></div>
+            <label>Monthly investment <strong id="amountLabel">₹1,000</strong></label><input id="amount" type="range" min="500" max="50000" step="500" value="1000"/>
+            <div class="range-ends"><span>₹500</span><span>₹50,000</span></div>
+            <label>Investment duration <strong id="yearsLabel">10 years</strong></label><input id="years" type="range" min="1" max="30" value="10"/>
+            <div class="range-ends"><span>1 year</span><span>30 years</span></div>
+            <label>Assumed annual return <strong id="rateLabel">8%</strong></label><input id="rate" type="range" min="1" max="15" value="8"/>
+            <div class="range-ends"><span>1%</span><span>15%</span></div>
+            <div class="disclaimer">Returns are assumptions, not promises. Actual market outcomes can be lower or negative. Fees, taxes and inflation are not included.</div>
+          </div>
+          <div class="panel results"><div class="eyebrow">PROJECTED OUTCOME</div><div class="result-main"><small>Estimated future value</small><h2 id="futureValue">₹1,84,000</h2><span class="gain-tag" id="gainTag">Illustrative growth</span></div><div class="result-row"><span>Total invested</span><b id="invested">₹1,20,000</b></div><div class="result-row"><span>Estimated gain</span><b class="positive" id="gain">₹64,000</b></div><div class="result-row"><span>Duration</span><b id="duration">10 years</b></div><div class="chart-wrap"><canvas id="growthChart" width="600" height="180"></canvas></div></div>
+        </div>
+        <div class="section-heading compact"><div><div class="eyebrow">MARKET EXPLORER</div><h2 id="marketTitle">Indian market learning cards</h2></div><span class="muted">Educational profiles</span></div>
+        <div class="market-cards" id="marketCards"></div>
+        <div class="legal-note"><b>Important:</b> Company names are for educational context only. SpaceX and Anthropic are private companies and are not ordinary publicly listed shares. Check current eligibility, product documents, fees, taxation and regulations with authorised sources before making any financial decision. Foreign investing can involve currency, country and regulatory risks.</div>
+      </section>
+
+      <section class="view" id="view-project">
+        <div class="page-intro"><div class="eyebrow">MODULE 02 / MASTER DEVELOPMENT PLAN</div><h1>The future of <em>Indian villages.</em></h1><p>A community-centred framework connecting infrastructure, education, health, agriculture, environment and local livelihoods.</p></div>
+        <div class="project-banner"><div><span class="eyebrow">THE VISION</span><h2>Development should be visible, measurable and shared.</h2><p>Plan with residents. Verify the site. Secure permissions. Build in phases. Publish progress.</p></div><div class="banner-stat"><b>08</b><span>development pillars</span></div></div>
+        <div class="pillar-grid">
+          <article class="pillar"><span>01</span><div class="pillar-symbol">⌂</div><h3>Housing & infrastructure</h3><p>Safe homes, accessible roads, street lighting, sanitation and climate-sensitive design.</p><small>OUTCOME / SAFE SETTLEMENTS</small></article>
+          <article class="pillar"><span>02</span><div class="pillar-symbol">✦</div><h3>Education & technology</h3><p>Digital learning, libraries, computer skills, AI literacy and practical education.</p><small>OUTCOME / CAPABLE YOUTH</small></article>
+          <article class="pillar"><span>03</span><div class="pillar-symbol">♧</div><h3>Agriculture & economy</h3><p>Soil health, water-efficient irrigation, storage, farmer support and local markets.</p><small>OUTCOME / LIVELIHOODS</small></article>
+          <article class="pillar"><span>04</span><div class="pillar-symbol">＋</div><h3>Health & nutrition</h3><p>Primary care access, maternal health, ASHA and Anganwadi coordination.</p><small>OUTCOME / WELLBEING</small></article>
+          <article class="pillar"><span>05</span><div class="pillar-symbol">♻</div><h3>Environment & energy</h3><p>Waste segregation, wastewater treatment, rainwater harvesting and renewable energy.</p><small>OUTCOME / RESILIENCE</small></article>
+          <article class="pillar"><span>06</span><div class="pillar-symbol">⚽</div><h3>Sports & youth</h3><p>Playgrounds, sports programmes, youth clubs and leadership opportunities.</p><small>OUTCOME / ACTIVE COMMUNITY</small></article>
+          <article class="pillar"><span>07</span><div class="pillar-symbol">▤</div><h3>Governance & culture</h3><p>Accessible meetings, public records, cultural spaces and accountable participation.</p><small>OUTCOME / TRUST</small></article>
+          <article class="pillar"><span>08</span><div class="pillar-symbol">▣</div><h3>Local business & jobs</h3><p>Retail services, skills, micro-enterprises, market access and employment pathways.</p><small>OUTCOME / LOCAL VALUE</small></article>
+        </div>
+        <div class="panel roadmap-full"><div class="eyebrow">DELIVERY ROADMAP</div><h2>Build in responsible phases</h2><div class="timeline"><div><i>01</i><b>Community needs assessment</b><p>Household consultation, baseline data, inclusion and priority mapping.</p></div><div><i>02</i><b>Land and technical feasibility</b><p>Land title, topography, soil, water, access, environment and hazard checks.</p></div><div><i>03</i><b>Detailed project report</b><p>Architectural drawings, engineering designs, cost estimates and maintenance plan.</p></div><div><i>04</i><b>Approvals and financing</b><p>Gram Sabha/Panchayat processes, statutory permissions and lawful funding.</p></div><div><i>05</i><b>Phased construction</b><p>Competitive procurement, quality checks, safety and independent supervision.</p></div><div><i>06</i><b>Operations and audit</b><p>Service delivery, public dashboards, grievance handling and annual review.</p></div></div></div>
+      </section>
+
+      <section class="view" id="view-model">
+        <div class="page-intro model-intro"><div><div class="eyebrow">MODULE 03 / SPATIAL EXPERIENCE</div><h1>Village <em>masterplan.</em></h1><p>Rotate, zoom and select conceptual buildings to inspect their purpose and planning notes.</p></div><span class="pill">CONCEPT MODEL · NOT A SURVEY</span></div>
+        <div class="model-layout">
+          <div class="model-frame"><div class="model-toolbar"><span><i class="live-dot"></i> 3D SCENE / INTERACTIVE</span><div><button id="resetCamera">Reset view</button><button id="topCamera">Aerial view</button></div></div><div id="scene"></div><div class="model-hint">DRAG TO ROTATE · SCROLL TO ZOOM · SELECT A BUILDING</div><div class="model-label">VILLAGE SIP / MASTERPLAN 01</div></div>
+          <aside class="model-info panel"><div class="eyebrow">SELECTED ELEMENT</div><div class="selected-icon" id="selectedIcon">⌂</div><h2 id="selectedTitle">Community house</h2><p id="selectedDesc">Select a building in the 3D scene to view its planning information.</p><div class="info-divider"></div><div class="info-row"><span>Planning category</span><b id="selectedCategory">Residential</b></div><div class="info-row"><span>Indicative area</span><b id="selectedArea">—</b></div><div class="info-row"><span>Cost status</span><b>Needs local estimate</b></div><div class="info-callout">Conceptual model only. Site survey, local building rules, engineering design and professional cost estimates are required before construction.</div><button class="btn btn-primary full" id="viewDetails">View planning notes ↗</button></aside>
+        </div>
+        <div class="model-legend"><span><i class="dot home"></i> Housing</span><span><i class="dot civic"></i> Civic facilities</span><span><i class="dot green"></i> Landscape</span><span><i class="dot infra"></i> Infrastructure</span></div>
+      </section>
+
+      <section class="view" id="view-programs">
+        <div class="page-intro"><div class="eyebrow">MODULE 04 / COMMUNITY PARTICIPATION</div><h1>People make <em>progress.</em></h1><p>Clear responsibilities help local knowledge, public institutions and community leadership work together.</p></div>
+        <div class="people-grid">
+          <article class="person-card"><div class="person-avatar">Y</div><div class="eyebrow">YOUTH & EDUCATED MEMBERS</div><h3>Digital and learning champions</h3><p>Support digital literacy, tutoring, career guidance, data collection and youth-led innovation.</p><ul><li>Digital help desk</li><li>Education support groups</li><li>Skills and employment mapping</li></ul></article>
+          <article class="person-card"><div class="person-avatar woman">W</div><div class="eyebrow">WOMEN'S PARTICIPATION</div><h3>Equal voice in decisions</h3><p>Support women's representation in planning, livelihoods, safety, health and community monitoring.</p><ul><li>Women's self-help groups</li><li>Health and nutrition awareness</li><li>Budget and service feedback</li></ul></article>
+          <article class="person-card"><div class="person-avatar farm">F</div><div class="eyebrow">FARMERS & PRODUCERS</div><h3>Local economy partners</h3><p>Share practical knowledge on crops, water, storage, markets and climate-resilient practices.</p><ul><li>Farmer learning circles</li><li>Water-use planning</li><li>Market and storage links</li></ul></article>
+          <article class="person-card"><div class="person-avatar gov">G</div><div class="eyebrow">PUBLIC INSTITUTIONS</div><h3>Accountable service delivery</h3><p>Coordinate with elected bodies and authorised officials for schemes, approvals and public services.</p><ul><li>Scheme information</li><li>Public consultation</li><li>Grievance and audit process</li></ul></article>
+        </div>
+        <div class="panel program-table"><div class="panel-head"><div><div class="eyebrow">PROGRAMME REGISTER</div><h2>Suggested community programmes</h2></div><button class="btn btn-quiet" id="addProgram">＋ Add demo programme</button></div><div class="table-scroll"><table><thead><tr><th>PROGRAMME</th><th>LEAD</th><th>FOCUS</th><th>STATUS</th></tr></thead><tbody id="programRows"><tr><td>Digital learning circle</td><td>Youth group / teachers</td><td>Education</td><td><span class="status planned">Proposed</span></td></tr><tr><td>Clean water and sanitation</td><td>Village committee / Panchayat</td><td>Infrastructure</td><td><span class="status planned">Proposed</span></td></tr><tr><td>Women’s health awareness</td><td>Health workers / SHGs</td><td>Health</td><td><span class="status planned">Proposed</span></td></tr><tr><td>Climate-smart farming</td><td>Farmer group</td><td>Agriculture</td><td><span class="status planned">Proposed</span></td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-committee">
+        <div class="page-intro"><div class="eyebrow">COMMUNITY MANAGEMENT</div><h1>Governance & <em>accountability.</em></h1><p>A proposed coordination structure. It does not replace Gram Sabha, Panchayat or statutory authorities.</p></div>
+        <div class="panel governance"><div class="governance-top"><div><div class="eyebrow">PROPOSED COORDINATION MODEL</div><h2>Village development coordination</h2><p>Public decisions must follow applicable law and the authority of elected institutions.</p></div><div class="governance-stamp">PUBLIC<br/>INTEREST</div></div><div class="governance-grid"><div><b>Community assembly</b><small>Residents, with inclusive participation</small></div><div><b>Project coordination group</b><small>Voluntary coordination and reporting</small></div><div><b>Technical advisory</b><small>Qualified architects, engineers and experts</small></div><div><b>Public authorities</b><small>Gram Sabha, Panchayat and competent departments</small></div></div></div>
+        <div class="section-heading compact"><div><div class="eyebrow">TRANSPARENCY CHECKLIST</div><h2>Before a project begins</h2></div></div>
+        <div class="checklist panel"><label><input type="checkbox"/> Community needs and inclusion assessment completed</label><label><input type="checkbox"/> Land ownership and legal status verified</label><label><input type="checkbox"/> Technical feasibility and environmental risks reviewed</label><label><input type="checkbox"/> Detailed project report and cost estimate prepared</label><label><input type="checkbox"/> Required permissions and funding approvals obtained</label><label><input type="checkbox"/> Procurement, audit and grievance process published</label></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-intro"><div class="eyebrow">ACCOUNT & INTEGRATIONS</div><h1>Connections & <em>security.</em></h1><p>Integration concepts for a future production release. No external account is connected in this prototype.</p></div>
+        <div class="integration-grid"><article class="integration"><div class="integration-logo">G</div><div><h3>Google Drive</h3><p>Project document storage via secure OAuth.</p></div><span class="status planned">Not connected</span></article><article class="integration"><div class="integration-logo ms">▦</div><div><h3>Microsoft OneDrive</h3><p>Cloud files and document backup.</p></div><span class="status planned">Not connected</span></article><article class="integration"><div class="integration-logo">✉</div><div><h3>Gmail</h3><p>Permission-based email workflow.</p></div><span class="status planned">Not connected</span></article><article class="integration"><div class="integration-logo apple">●</div><div><h3>iCloud</h3><p>Supported Apple account and storage workflows.</p></div><span class="status planned">Not connected</span></article></div>
+        <div class="legal-note"><b>Security architecture:</b> Use provider OAuth, least-privilege scopes, encrypted token storage, clear consent, revocation and audit logs. Never collect a user's cloud password inside this application.</div>
+      </section>
+      <footer><span>VILLAGE SIP SYSTEM</span><span>Concept prototype · 2027</span><span>Build responsibly. Develop together.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

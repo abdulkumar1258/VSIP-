@@ -72,6 +72,17 @@ export function GovernanceAndOffice({
           </div>
 
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="mac-chrome-bar is-inset" aria-hidden="true">
+              <span className="mac-chrome-left">
+                <span className="mac-dots">
+                  <span className="mac-dot mac-dot-close" />
+                  <span className="mac-dot mac-dot-min" />
+                  <span className="mac-dot mac-dot-max" />
+                </span>
+                <span className="mac-title">charter.constitution.v09</span>
+              </span>
+              <span className="mac-status">{CHARTER_SECTIONS.length} Clauses</span>
+            </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Proposed Community Charter Sections</h2>
               <span className="mono badge badge-proposed">Draft v0.9 · Pending Legal Review</span>
@@ -97,6 +108,17 @@ export function GovernanceAndOffice({
       {tab === 'office' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div className="mac-chrome-bar is-inset" aria-hidden="true">
+              <span className="mac-chrome-left">
+                <span className="mac-dots">
+                  <span className="mac-dot mac-dot-close" />
+                  <span className="mac-dot mac-dot-min" />
+                  <span className="mac-dot mac-dot-max" />
+                </span>
+                <span className="mac-title">rbac.permissions — {currentRole.name}</span>
+              </span>
+              <span className="mac-status">10 Roles</span>
+            </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Role-Based Access Control (10 Roles)</h2>
@@ -173,6 +195,17 @@ export function GovernanceAndOffice({
       {/* TAB 3: AUDIT LOG */}
       {tab === 'audit' && (
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="mac-chrome-bar is-inset" aria-hidden="true">
+            <span className="mac-chrome-left">
+              <span className="mac-dots">
+                <span className="mac-dot mac-dot-close" />
+                <span className="mac-dot mac-dot-min" />
+                <span className="mac-dot mac-dot-max" />
+              </span>
+              <span className="mac-title">audit.ledger — append-only</span>
+            </span>
+            <span className="mac-status">{auditLog.length} Entries</span>
+          </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <div>
               <h2 style={{ margin: 0, fontSize: '1.15rem' }}>Tamper-Evident Audit Trail (Session Log)</h2>

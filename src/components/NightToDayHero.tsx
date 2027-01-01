@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Icon } from './Icons'
+import { Icon, VsipSmileBadge } from './Icons'
+import { AnimatedNumber, NumberCurrency } from './NumberUI'
 import type { Translation } from '../i18n'
-import { formatINRCompact, PILOT_VILLAGE } from '../data/villageData'
+import { PILOT_VILLAGE } from '../data/villageData'
 import type { PageId } from './HeroOverview'
 
 interface NightToDayHeroProps {
@@ -191,6 +192,13 @@ export function NightToDayHero({
       ? 'Dawn · Community Planning'
       : 'Daylight · Smart Village Vision'
 
+  const greetingText = (() => {
+    const hr = new Date().getHours()
+    if (hr < 12) return 'Good Morning · Village Smile Hub'
+    if (hr < 17) return 'Good Afternoon · Village Smile Hub'
+    return 'Good Evening · Village Smile Hub'
+  })()
+
   return (
     <section
       ref={stageRef}
@@ -253,6 +261,10 @@ export function NightToDayHero({
 
             <div className="glass-inner-grid">
               <div className="glass-left">
+                <div className="smile-pill-hero">
+                  <VsipSmileBadge size={26} />
+                  <span>{greetingText}</span>
+                </div>
                 <div className="type-label-pill">
                   <Icon name="sprout" size={16} />
                   <span>{PILOT_VILLAGE.state} · 60–30–10 Civic System</span>
@@ -288,20 +300,27 @@ export function NightToDayHero({
               <div className="glass-right" aria-label="Village quick indicators">
                 <div className="glass-float-card">
                   <span className="glass-stat-k">Households</span>
-                  <strong className="glass-stat-v mono">
-                    {activeHh} / {PILOT_VILLAGE.registeredHouseholds}
+                  <strong className="glass-stat-v num-tabular">
+                    <AnimatedNumber value={activeHh} />
+                    <span style={{ fontSize: '0.68em', opacity: 0.7, fontWeight: 500 }}>
+                      {' '}/ {PILOT_VILLAGE.registeredHouseholds}
+                    </span>
                   </strong>
                   <span className="glass-stat-sub">Voluntary · Template</span>
                 </div>
                 <div className="glass-float-card delay">
                   <span className="glass-stat-k">Project Pipeline</span>
-                  <strong className="glass-stat-v mono">{projectCount}</strong>
+                  <strong className="glass-stat-v num-tabular">
+                    <AnimatedNumber value={projectCount} format={(n) => String(Math.round(n)).padStart(2, '0')} />
+                  </strong>
                   <span className="glass-stat-sub">11-Stage Workflow</span>
                 </div>
                 <div className="glass-float-card span2">
                   <div>
                     <span className="glass-stat-k">Simulated Annual VSIP Pool</span>
-                    <strong className="glass-stat-v mono">{formatINRCompact(yearlyPool)}</strong>
+                    <div style={{ marginTop: 2 }}>
+                      <NumberCurrency amount={yearlyPool} compact size="lg" light />
+                    </div>
                   </div>
                   <button
                     type="button"

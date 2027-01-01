@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Icon } from './Icons'
+import { Icon, VsipSmileBadge } from './Icons'
 import {
   formatINR,
   formatINRCompact,
@@ -107,14 +107,23 @@ export function AssistantPanel({
       }}
     >
       <div className="drawer-panel">
+        <div className="mac-chrome-bar" aria-hidden="true">
+          <span className="mac-chrome-left">
+            <span className="mac-dots">
+              <span className="mac-dot mac-dot-close" />
+              <span className="mac-dot mac-dot-min" />
+              <span className="mac-dot mac-dot-max" />
+            </span>
+            <span className="mac-title">vsip.assistant / spotlight</span>
+          </span>
+          <span className="mac-status">On-Device Helper</span>
+        </div>
         <div className="drawer-head">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 10, background: 'var(--primary-soft)', color: 'var(--primary)', display: 'grid', placeItems: 'center' }}>
-              <Icon name="spark" size={18} />
-            </div>
+            <VsipSmileBadge size={36} />
             <div>
               <strong style={{ display: 'block', fontSize: '0.94rem' }}>VSIP Development Assistant</strong>
-              <span className="field-hint">Source-cited · Local deterministic helper</span>
+              <span className="field-hint">Source-cited · Friendly deterministic helper</span>
             </div>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close assistant">

@@ -139,6 +139,17 @@ export function SectorsView() {
       </div>
 
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div className="mac-chrome-bar is-inset" aria-hidden="true">
+          <span className="mac-chrome-left">
+            <span className="mac-dots">
+              <span className="mac-dot mac-dot-close" />
+              <span className="mac-dot mac-dot-min" />
+              <span className="mac-dot mac-dot-max" />
+            </span>
+            <span className="mac-title">sectors.hub / {sector.id}</span>
+          </span>
+          <span className="mac-status">{sector.modules.length} Modules</span>
+        </div>
         <div className="grid-split" style={{ alignItems: 'center' }}>
           <img src={sector.image} alt={sector.imageAlt} className="media-card-img" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

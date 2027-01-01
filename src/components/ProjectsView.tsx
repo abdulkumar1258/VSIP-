@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Icon } from './Icons'
 import { ActionButton } from './ActionButton'
+import { NumberCurrency } from './NumberUI'
 import {
   formatINR,
   PROJECT_WORKFLOW_STAGES,
@@ -230,6 +231,17 @@ export function ProjectsView({
         {/* Project Detail */}
         {active && (
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="mac-chrome-bar is-inset" aria-hidden="true">
+              <span className="mac-chrome-left">
+                <span className="mac-dots">
+                  <span className="mac-dot mac-dot-close" />
+                  <span className="mac-dot mac-dot-min" />
+                  <span className="mac-dot mac-dot-max" />
+                </span>
+                <span className="mac-title">projects.vsip / {active.id}</span>
+              </span>
+              <span className="mac-status">Stage {active.stageIndex + 1} of 11</span>
+            </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
               <div>
                 <div className="mono" style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>{active.id} · {active.sector}</div>
@@ -241,7 +253,7 @@ export function ProjectsView({
             <div>
               <div className="field-label" style={{ marginBottom: 8 }}>
                 <span>Workflow Progress</span>
-                <span className="mono">{active.stageIndex + 1} / 11</span>
+                <span className="num-tabular">{String(active.stageIndex + 1).padStart(2, '0')} / 11</span>
               </div>
               <div className="stepper">
                 {PROJECT_WORKFLOW_STAGES.map((st, idx) => (
@@ -249,7 +261,7 @@ export function ProjectsView({
                     key={st}
                     className={`step-chip ${idx < active.stageIndex ? 'done' : idx === active.stageIndex ? 'current' : ''}`}
                   >
-                    {idx + 1}. {st}
+                    <span className="num-tabular">{String(idx + 1).padStart(2, '0')}</span> · {st}
                   </span>
                 ))}
               </div>
@@ -269,14 +281,22 @@ export function ProjectsView({
             <div className="grid-2" style={{ fontSize: '0.84rem' }}>
               <div className="card-alt" style={{ padding: 12, borderRadius: 10, border: '1px solid var(--border)' }}>
                 <div className="field-hint">Estimated Cost</div>
-                <div className="mono" style={{ fontWeight: 700, fontSize: '1.05rem' }}>
-                  {active.estimatedCost > 0 ? formatINR(active.estimatedCost) : 'Pending Survey'}
+                <div style={{ marginTop: 4 }}>
+                  {active.estimatedCost > 0 ? (
+                    <NumberCurrency amount={active.estimatedCost} size="md" />
+                  ) : (
+                    <span className="num-tabular" style={{ fontWeight: 700, fontSize: '1.05rem' }}>Pending Survey</span>
+                  )}
                 </div>
               </div>
               <div className="card-alt" style={{ padding: 12, borderRadius: 10, border: '1px solid var(--border)' }}>
                 <div className="field-hint">Approved Budget</div>
-                <div className="mono" style={{ fontWeight: 700, fontSize: '1.05rem' }}>
-                  {active.approvedBudget > 0 ? formatINR(active.approvedBudget) : '₹0 (Not yet sanctioned)'}
+                <div style={{ marginTop: 4 }}>
+                  {active.approvedBudget > 0 ? (
+                    <NumberCurrency amount={active.approvedBudget} size="md" />
+                  ) : (
+                    <NumberCurrency amount={0} size="md" zeroLabel="Not sanctioned" />
+                  )}
                 </div>
               </div>
             </div>

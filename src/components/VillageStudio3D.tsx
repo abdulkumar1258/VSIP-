@@ -862,122 +862,136 @@ export function VillageStudio3D({ onAudit, canEdit }: VillageStudio3DProps) {
         <div className="studio-shell">
           {/* Viewport */}
           <div className="studio-viewport">
-            <canvas
-              ref={canvasRef}
-              className={`studio-canvas ${tool !== 'select' ? 'tool-mode' : ''}`}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onWheel={handleWheel}
-              aria-label="Interactive 3D village masterplan canvas. Drag to rotate, scroll to zoom."
-            />
-
-            {/* Top HUD */}
-            <div className="studio-hud-top">
-              <div className="studio-hud-group" role="group" aria-label="Scenario switcher">
-                {(
-                  [
-                    ['current', 'Current'],
-                    ['proposed', 'Proposed'],
-                    ['diff', 'Highlights'],
-                  ] as const
-                ).map(([k, lbl]) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className={`btn btn-sm ${scenario === k ? 'btn-primary' : 'btn-ghost'}`}
-                    style={{ minHeight: 30 }}
-                    onClick={() => setScenario(k)}
-                  >
-                    {lbl}
-                  </button>
-                ))}
-              </div>
-
-              <div className="studio-hud-group" role="group" aria-label="Camera controls">
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
-                  style={{ minHeight: 30, paddingInline: 9 }}
-                  title="Aerial view"
-                  onClick={() => setPitch(0.84)}
-                >
-                  Aerial
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
-                  style={{ minHeight: 30, paddingInline: 9 }}
-                  title="Street-level low view"
-                  onClick={() => setPitch(0.32)}
-                >
-                  Eye-Level
-                </button>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${autoRotate ? 'btn-primary' : 'btn-ghost'}`}
-                  style={{ minHeight: 30, paddingInline: 8 }}
-                  title="Toggle auto-rotate"
-                  onClick={() => setAutoRotate((v) => !v)}
-                  aria-label="Auto rotate"
-                >
-                  <Icon name="rotate" size={14} />
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
-                  style={{ minHeight: 30, paddingInline: 8 }}
-                  onClick={() => setZoom((z) => Math.min(1.85, z + 0.15))}
-                  aria-label="Zoom in"
-                >
-                  <Icon name="zoomIn" size={14} />
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sm btn-ghost"
-                  style={{ minHeight: 30, paddingInline: 8 }}
-                  onClick={() => setZoom((z) => Math.max(0.65, z - 0.15))}
-                  aria-label="Zoom out"
-                >
-                  <Icon name="zoomOut" size={14} />
-                </button>
-              </div>
+            <div className="mac-chrome-bar" aria-hidden="true">
+              <span className="mac-chrome-left">
+                <span className="mac-dots">
+                  <span className="mac-dot mac-dot-close" />
+                  <span className="mac-dot mac-dot-min" />
+                  <span className="mac-dot mac-dot-max" />
+                </span>
+                <span className="mac-title">vsip-3d-twin — {scenario.toUpperCase()} VIEW</span>
+              </span>
+              <span className="mac-status">Zoom {Math.round(zoom * 100)}%</span>
             </div>
 
-            {/* Bottom HUD */}
-            <div className="studio-hud-bottom">
-              <div className="studio-status-pill">
-                <span className="mono">
-                  {tool === 'add'
-                    ? `Click ground to place ${NEW_BUILDING_TEMPLATES[addKind].label}`
-                    : tool === 'move'
-                    ? `Click ground to move ${selectedId ?? ''}`
-                    : tool === 'measure'
-                    ? measuredStats
-                      ? `Distance: ${measuredStats.dist} m · Box Area: ${measuredStats.area.toLocaleString('en-IN')} m²`
-                      : 'Click two points to measure'
-                    : `Drag to rotate · Scroll to zoom · Proposed Est: ${formatINR(totalProposedCost)}`}
-                </span>
+            <div className="studio-stage-inner">
+              <canvas
+                ref={canvasRef}
+                className={`studio-canvas ${tool !== 'select' ? 'tool-mode' : ''}`}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onWheel={handleWheel}
+                aria-label="Interactive 3D village masterplan canvas. Drag to rotate, scroll to zoom."
+              />
+
+              {/* Top HUD */}
+              <div className="studio-hud-top">
+                <div className="studio-hud-group" role="group" aria-label="Scenario switcher">
+                  {(
+                    [
+                      ['current', 'Current'],
+                      ['proposed', 'Proposed'],
+                      ['diff', 'Highlights'],
+                    ] as const
+                  ).map(([k, lbl]) => (
+                    <button
+                      key={k}
+                      type="button"
+                      className={`btn btn-sm ${scenario === k ? 'btn-primary' : 'btn-ghost'}`}
+                      style={{ minHeight: 30 }}
+                      onClick={() => setScenario(k)}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="studio-hud-group" role="group" aria-label="Camera controls">
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    style={{ minHeight: 30, paddingInline: 9 }}
+                    title="Aerial view"
+                    onClick={() => setPitch(0.84)}
+                  >
+                    Aerial
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    style={{ minHeight: 30, paddingInline: 9 }}
+                    title="Street-level low view"
+                    onClick={() => setPitch(0.32)}
+                  >
+                    Eye-Level
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn btn-sm ${autoRotate ? 'btn-primary' : 'btn-ghost'}`}
+                    style={{ minHeight: 30, paddingInline: 8 }}
+                    title="Toggle auto-rotate"
+                    onClick={() => setAutoRotate((v) => !v)}
+                    aria-label="Auto rotate"
+                  >
+                    <Icon name="rotate" size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    style={{ minHeight: 30, paddingInline: 8 }}
+                    onClick={() => setZoom((z) => Math.min(1.85, z + 0.15))}
+                    aria-label="Zoom in"
+                  >
+                    <Icon name="zoomIn" size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    style={{ minHeight: 30, paddingInline: 8 }}
+                    onClick={() => setZoom((z) => Math.max(0.65, z - 0.15))}
+                    aria-label="Zoom out"
+                  >
+                    <Icon name="zoomOut" size={14} />
+                  </button>
+                </div>
               </div>
-              <div className="studio-hud-group">
-                <ActionButton
-                  variant="ghost"
-                  size="sm"
-                  successLabel="Saved"
-                  style={{ minHeight: 30 }}
-                  onAction={handleExportPng}
-                >
-                  <Icon name="download" size={14} /> PNG
-                </ActionButton>
-                <ActionButton
-                  variant="ghost"
-                  size="sm"
-                  successLabel="Saved"
-                  style={{ minHeight: 30 }}
-                  onAction={handleExportJson}
-                >
-                  <Icon name="download" size={14} /> JSON
-                </ActionButton>
+
+              {/* Bottom HUD */}
+              <div className="studio-hud-bottom">
+                <div className="studio-status-pill">
+                  <span className="mono">
+                    {tool === 'add'
+                      ? `Click ground to place ${NEW_BUILDING_TEMPLATES[addKind].label}`
+                      : tool === 'move'
+                      ? `Click ground to move ${selectedId ?? ''}`
+                      : tool === 'measure'
+                      ? measuredStats
+                        ? `Distance: ${measuredStats.dist} m · Box Area: ${measuredStats.area.toLocaleString('en-IN')} m²`
+                        : 'Click two points to measure'
+                      : `Drag to rotate · Scroll to zoom · Proposed Est: ${formatINR(totalProposedCost)}`}
+                  </span>
+                </div>
+                <div className="studio-hud-group">
+                  <ActionButton
+                    variant="ghost"
+                    size="sm"
+                    successLabel="Saved"
+                    style={{ minHeight: 30 }}
+                    onAction={handleExportPng}
+                  >
+                    <Icon name="download" size={14} /> PNG
+                  </ActionButton>
+                  <ActionButton
+                    variant="ghost"
+                    size="sm"
+                    successLabel="Saved"
+                    style={{ minHeight: 30 }}
+                    onAction={handleExportJson}
+                  >
+                    <Icon name="download" size={14} /> JSON
+                  </ActionButton>
+                </div>
               </div>
             </div>
           </div>

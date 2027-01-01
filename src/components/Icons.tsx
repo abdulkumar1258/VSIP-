@@ -31,6 +31,52 @@ export function VsipLogo({ size = 34 }: { size?: number }) {
   )
 }
 
+export function VsipSmileBadge({ size = 38 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="mac-smile-badge"
+      style={{ flexShrink: 0 }}
+    >
+      <defs>
+        <linearGradient id="macSmileBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#2D8A64" />
+          <stop offset="55%" stopColor="#14452F" />
+          <stop offset="100%" stopColor="#1D5A7A" />
+        </linearGradient>
+        <linearGradient id="macSmileSheen" x1="12" y1="6" x2="48" y2="34" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#macSmileBg)" />
+      <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="#FFFFFF" strokeOpacity="0.28" />
+      <path d="M6 18C6 10.2 12.2 4 20 4H44C51.8 4 58 10.2 58 18V25C44 31 20 31 6 25V18Z" fill="url(#macSmileSheen)" />
+      {/* Friendly Finder-inspired civic smile face */}
+      <circle cx="22.5" cy="25.5" r="3" fill="#FFFFFF" />
+      <circle cx="41.5" cy="25.5" r="3" fill="#FFFFFF" />
+      <path
+        d="M32 23V33.5C32 35 30.8 36 29.5 36"
+        stroke="#9BE8BF"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M19.5 39.5C23 45 27.5 47.5 32 47.5C36.5 47.5 41 45 44.5 39.5"
+        stroke="#FFFFFF"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+        className="mac-smile-curve"
+      />
+      <circle cx="49" cy="14" r="3.5" fill="#F29B38" />
+    </svg>
+  )
+}
+
 interface IconProps {
   name:
     | 'home'
@@ -68,6 +114,8 @@ interface IconProps {
     | 'heart'
     | 'book'
     | 'sprout'
+    | 'smile'
+    | 'palette'
   size?: number
   className?: string
 }
@@ -221,6 +269,22 @@ const ICONS: Record<IconProps['name'], React.ReactNode> = {
       <path d="M12 20V9" />
       <path d="M12 12c-4 0-6-2.5-6-6 3.5 0 6 2 6 6Z" />
       <path d="M12 10c4 0 6-2.5 6-6-3.5 0-6 2-6 6Z" />
+    </>
+  ),
+  smile: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8.5 14.5c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3" />
+      <path d="M9 9.8h.01M15 9.8h.01" strokeWidth="2.2" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A3.7 3.7 0 0 0 21 10.7C21 6.4 17 3 12 3Z" />
+      <circle cx="7.5" cy="10.5" r="1" fill="currentColor" />
+      <circle cx="10.5" cy="7.5" r="1" fill="currentColor" />
+      <circle cx="15" cy="7.5" r="1" fill="currentColor" />
+      <circle cx="17" cy="11" r="1" fill="currentColor" />
     </>
   ),
 }
